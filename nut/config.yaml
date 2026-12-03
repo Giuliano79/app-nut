@@ -1,7 +1,8 @@
 ---
 name: Network UPS Tools
-version: dev
+version: "0.16.1"
 slug: nut
+image: "ghcr.io/hassio-addons/nut/{arch}"
 description: Manage battery backup (UPS) devices
 url: https://github.com/hassio-addons/addon-nut
 codenotary: codenotary@frenck.dev
