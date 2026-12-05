@@ -1,15 +1,11 @@
 ---
-name: Network UPS Tools
-version: "0.16.1"
-slug: nut
-image: "ghcr.io/hassio-addons/nut/{arch}"
-description: Manage battery backup (UPS) devices
-url: https://github.com/hassio-addons/addon-nut
-codenotary: codenotary@frenck.dev
+name: NUT Atlantis ARMv7
+version: "0.16.1-atlantis.1"
+slug: nut_atlantis
+description: Network UPS Tools with Atlantis HID fixes for Raspberry Pi 2
+url: https://github.com/Giuliano79/app-nut
 startup: system
 arch:
-  - aarch64
-  - amd64
   - armv7
 init: false
 uart: true
@@ -35,7 +31,7 @@ options:
       port: auto
       config: []
   mode: netserver
-  shutdown_host: "false"
+  shutdown_host: false
 schema:
   log_level: list(trace|debug|info|notice|warning|error|fatal)?
   users:
