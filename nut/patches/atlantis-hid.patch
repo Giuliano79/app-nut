@@ -1,8 +1,7 @@
 
 --- a/drivers/cps-hid.c
 +++ b/drivers/cps-hid.c
-@@ -276,6 +276,37 @@
- 		return 0;
+@@ -277,3 +277,30 @@
  	}
  
 +	/* Atlantis A03-S1000P HID voltage descriptor workaround. */
@@ -17,8 +16,7 @@
 +		    pData->LogMin == 0 && pData->LogMax == 255 &&
 +		    pData->PhyMin == 0 && pData->PhyMax == 0) {
 +			pData->LogMax = 65535;
-+			upslogx(LOG_INFO,
-+				"Atlantis HID fix: output voltage range corrected");
++			upslogx(LOG_INFO, "Atlantis HID fix: output voltage corrected");
 +			fixed = 1;
 +		}
 +
@@ -28,11 +26,9 @@
 +		    pData->LogMin == 0 && pData->LogMax == 0 &&
 +		    pData->PhyMin == 0 && pData->PhyMax == 0) {
 +			pData->LogMax = 65535;
-+			upslogx(LOG_INFO,
-+				"Atlantis HID fix: nominal input voltage corrected");
++			upslogx(LOG_INFO, "Atlantis HID fix: nominal input voltage corrected");
 +			fixed = 1;
 +		}
 +		if (fixed) return 1;
 +	}
-+
  	upsdebugx(3, "Attempting Report Descriptor fix for UPS: Vendor: %04x, Product: %04x", vendorID, productID);
